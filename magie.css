@@ -160,17 +160,34 @@ li::marker{color:var(--accent)}
 .ridge{display:block;width:100%;height:max(96px,11vw);background:var(--field);margin-bottom:-1px;transition:background-color .4s}
 .ridge .back{fill:color-mix(in srgb,var(--accent) 45%,var(--field))}.ridge .front{fill:var(--ground);stroke:var(--gold);stroke-width:3px;vector-effect:non-scaling-stroke}.ridge .tree{fill:color-mix(in srgb,var(--accent) 78%,var(--field))}
 .ridge .crystal{fill:color-mix(in srgb,var(--glow) 75%,#fff);stroke:var(--field);stroke-width:2.5;stroke-linejoin:round}
-.chapter{display:flex;align-items:center;justify-content:center;gap:clamp(14px,2.4vw,30px);text-align:center;padding-block:clamp(6px,1.4vw,20px) clamp(14px,2vw,26px)}
+.chapter{position:relative;z-index:1;isolation:isolate;display:flex;align-items:center;justify-content:center;gap:clamp(14px,2.4vw,30px);text-align:center;padding-block:clamp(6px,1.4vw,20px) clamp(14px,2vw,26px)}
 .chapter h2{font-size:clamp(2.7rem,6.4vw,5rem);line-height:1;margin:0}
-.chapter i{flex:none;width:clamp(24px,3.4vw,42px);aspect-ratio:1;background:var(--gold);clip-path:var(--star)}
+.chapter i{flex:none;position:relative;width:clamp(24px,3.4vw,46px);aspect-ratio:1}
+.chapter i::before,.chapter i::after{content:"";position:absolute;inset:0}
+.chapter i::before{background:var(--gold);clip-path:var(--star);animation:star-spin 4.4s ease-in-out infinite}
+.chapter i::after{inset:-130%;z-index:-1;opacity:0;background:radial-gradient(circle,#fff 0,color-mix(in srgb,var(--gold) 75%,transparent) 9%,color-mix(in srgb,var(--gold) 26%,transparent) 26%,transparent 62%),linear-gradient(90deg,transparent 8%,#fff6d0 50%,transparent 92%) center/100% 2px no-repeat,linear-gradient(transparent 8%,#fff6d0 50%,transparent 92%) center/2px 100% no-repeat;animation:star-flash 4.4s ease-out infinite}
+.chapter h2+i::before,.chapter h2+i::after{animation-delay:-2.2s}
+@keyframes star-spin{0%,12%{transform:none}38%{transform:rotate(-60deg) scale(.4)}52%{transform:rotate(200deg) scale(1.55);background:#fff8dc}66%{transform:rotate(262deg) scale(.92)}76%,100%{transform:rotate(270deg)}}
+@keyframes star-flash{0%,42%{opacity:0;transform:scale(.3)}52%{opacity:1;transform:none}74%,100%{opacity:0;transform:scale(1.15)}}
+@media(prefers-reduced-motion:reduce){.chapter i::before,.chapter i::after{animation:none}}
 .xp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:20px 64px}
 .xp h3{font-size:clamp(1.9rem,3.2vw,2.7rem);margin-bottom:.4em}
 .xp ul{margin:0 0 1.2em;padding-left:1.2em}
 .xp li{margin-bottom:.35em}
 .xp p:last-child{margin-bottom:0}
-.band{position:relative;isolation:isolate;overflow:hidden;box-sizing:border-box;width:min(1240px,100% - 2*clamp(12px,3vw,40px));min-height:530px;margin-inline:auto;border:4px solid var(--gold);border-radius:36px;padding:210px 0 26px;background:linear-gradient(rgba(27,18,58,0) 12%,rgba(27,18,58,.86) 56%,#1b123a 94%),url(assets/tla.jpg) center 34%/cover no-repeat #1b123a}
+.band{position:relative;isolation:isolate;overflow:hidden;box-sizing:border-box;width:calc(100% - 2*clamp(12px,1.8vw,40px));min-height:530px;margin-inline:auto;border:4px solid var(--gold);border-radius:36px;padding:210px 0 26px;background:linear-gradient(rgba(27,18,58,0) 12%,rgba(27,18,58,.86) 56%,#1b123a 94%),url(assets/tla.jpg) center 34%/cover no-repeat #1b123a}
 .band .logo{display:block;width:210px;height:auto;margin-bottom:20px}
 .band small{grid-column:1/-1;text-align:right;font-size:13px;opacity:.85}
+@media(min-width:1500px){
+  .band .wrap,.band.second .wrap{box-sizing:border-box;width:min(2160px,100% - 2*clamp(18px,3vw,90px));max-width:none;margin-inline:auto;justify-self:center}
+  .band{min-height:clamp(560px,29vw,740px);padding-top:clamp(230px,14vw,360px);background-position:0 0,center 30%}
+  .band.second{padding-top:44px}
+  .band .xp,.band.second .xp{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:24px clamp(64px,6vw,150px);font-size:clamp(17px,.82vw,21px)}
+  .band .xp h3{font-size:clamp(2.7rem,2.5vw,3.9rem)}
+  .band .xp .big{font-size:clamp(1.4rem,1.2vw,1.85rem)}
+  .band .logo{width:clamp(210px,12vw,290px)}
+  .band .orb{width:clamp(380px,20vw,500px);max-width:none}
+}
 .band+.band{margin-top:clamp(20px,3vw,36px)}
 .band.second{display:grid;align-items:center;padding:44px 0;position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(circle at 27% 50%,#a8660c 0,#6b350f 26%,#371527 58%,#1f0f2c 100%)}
 .second .wrap{width:100%;align-items:center}
