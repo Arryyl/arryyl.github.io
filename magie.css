@@ -154,7 +154,7 @@ li::marker{color:var(--accent)}
 .docs li a{display:block;font-weight:700;font-size:1.12rem}
 
 /* ---------- Expériences ---------- */
-#experiences{padding-bottom:clamp(44px,6vw,84px);--ground:color-mix(in srgb,var(--accent) 88%,#000);background:var(--ground);color:#fff;position:relative;isolation:isolate;overflow:hidden;transition:background-color .4s}
+#experiences{--ground:color-mix(in srgb,var(--accent) 88%,#000);background:var(--ground);color:#fff;position:relative;isolation:isolate;overflow:hidden;transition:background-color .4s}
 #experiences a,#experiences li::marker{color:var(--gold)}
 #experiences :focus-visible,#sylphara>.sky~:focus-visible{outline-color:var(--gold)}
 .ridge{display:block;width:100%;height:max(96px,11vw);background:var(--field);margin-bottom:-1px;transition:background-color .4s}
@@ -188,6 +188,21 @@ li::marker{color:var(--accent)}
   .band .logo{width:clamp(210px,12vw,290px)}
   .band .orb{width:clamp(380px,20vw,500px);max-width:none}
 }
+.seam{display:block;width:100%;height:max(112px,10.5vw);margin:clamp(6px,1.4vw,26px) 0 -1px}
+.seam .wave{fill:var(--soft);transition:fill .4s}
+.seam .line,.seam .glint{fill:none;stroke:var(--gold);stroke-width:3px;vector-effect:non-scaling-stroke}
+.seam .glint{stroke:#fff;stroke-width:5px;stroke-linecap:round;stroke-dasharray:3 110;stroke-dashoffset:4;filter:drop-shadow(0 0 6px #fff3b8);vector-effect:none;animation:glint 6s linear infinite}
+.seam .tw{fill:var(--gold);transform-box:fill-box;transform-origin:center;animation:twinkle 4s var(--w) ease-in-out infinite}
+.seam .low{fill:var(--accent)}
+.seam .disc{fill:var(--field);stroke:var(--gold);stroke-width:3.5;transition:fill .4s}
+.seam .ticks{fill:none;stroke:var(--gold);stroke-width:1.8;opacity:.85;transform-origin:800px 112px;animation:whirl 40s linear infinite}
+.seam .core{fill:var(--gold);transform-origin:800px 112px;animation:core 6s ease-in-out infinite}
+.seam stop{stop-color:color-mix(in srgb,var(--glow) 60%,var(--gold))}
+.seam .halo{opacity:.35;transform-origin:800px 112px;animation:halo 6s ease-in-out infinite}
+@keyframes glint{0%{stroke-dashoffset:4}80%,100%{stroke-dashoffset:-101}}
+@keyframes twinkle{50%{transform:scale(.25) rotate(45deg);opacity:.35}}
+@keyframes core{0%,32%{transform:none}40%{transform:rotate(90deg) scale(1.5);fill:#fffbe6}54%,100%{transform:rotate(180deg)}}
+@keyframes halo{0%,34%{opacity:.35;transform:scale(.85)}40%{opacity:1;transform:none}60%,100%{opacity:.35;transform:scale(.85)}}
 .band+.band{margin-top:clamp(20px,3vw,36px)}
 .band.second{display:grid;align-items:center;padding:44px 0;position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(circle at 27% 50%,#a8660c 0,#6b350f 26%,#371527 58%,#1f0f2c 100%)}
 .second .wrap{width:100%;align-items:center}
@@ -198,6 +213,7 @@ li::marker{color:var(--accent)}
 .second .orb>img{width:68%;height:auto;filter:drop-shadow(0 0 22px rgba(38,14,20,.75))}
 
 /* ---------- Profil ---------- */
+#profil>.wide{mask-image:linear-gradient(transparent 26%,#000 46%)}
 #profil{position:relative;isolation:isolate;overflow:hidden;padding-block:clamp(56px,7vw,100px) max(160px,17.5vw)}
 #profil>.sky i,.talents .sky i{background:var(--accent)}
 .talents .sky i{background:var(--glow)}
