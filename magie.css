@@ -460,3 +460,9 @@ footer .bug{left:clamp(4px,9vw,220px);top:-26px;rotate:80deg}
   #lang::after{content:"EN";font-size:15px}
   html[lang=en] #lang::after{content:"FR"}
 }
+
+/* Saisons : deux lignes de deux boutons égaux sur téléphone */
+@media(max-width:600px){
+  #seasons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  #seasons button{min-height:50px;padding:3px 8px 0;text-align:center}
+}
