@@ -213,11 +213,10 @@ li::marker{color:var(--accent)}
 .second .orb>img{width:68%;height:auto;filter:drop-shadow(0 0 22px rgba(38,14,20,.75))}
 
 /* ---------- Profil ---------- */
-#profil>.wide{mask-image:linear-gradient(transparent 26%,#000 46%)}
 #profil{position:relative;isolation:isolate;overflow:hidden;padding-block:clamp(56px,7vw,100px) max(160px,17.5vw)}
 #profil>.sky i,.talents .sky i{background:var(--accent)}
 .talents .sky i{background:var(--glow)}
-.circle.wide{inset:auto;right:-260px;top:-180px;width:820px;height:820px;stroke:var(--accent);opacity:.12}
+.circle.wide{inset:auto;right:-260px;top:36px;width:820px;height:820px;stroke:var(--accent);opacity:.12}
 .about{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:28px clamp(32px,6vw,80px);align-items:center}
 .about .orb{width:min(300px,80vw);margin:0}
 .about .circle{stroke:var(--accent);stroke-width:2}
